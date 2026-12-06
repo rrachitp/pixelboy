@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="pixelboy-demo.gb">../../demo/pixelboy-demo.gb</file>
+    <file alias="icon.png">../../assets/icon.png</file>
+  </qresource>
+</RCC>

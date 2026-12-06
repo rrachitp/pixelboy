@@ -1,0 +1,96 @@
+# Test ROMs that pixelboy is expected to pass. Paths are relative to PIXELBOY_TEST_ROMS
+# (filled by tools/fetch_test_roms.sh or .ps1). Failing ROMs are listed in README.md.
+gb-test-roms/cpu_instrs/cpu_instrs.gb
+gb-test-roms/instr_timing/instr_timing.gb
+gb-test-roms/mem_timing/mem_timing.gb
+gb-test-roms/mem_timing-2/mem_timing.gb
+gb-test-roms/dmg_sound/rom_singles/01-registers.gb
+gb-test-roms/dmg_sound/rom_singles/02-len ctr.gb
+gb-test-roms/dmg_sound/rom_singles/03-trigger.gb
+gb-test-roms/dmg_sound/rom_singles/04-sweep.gb
+gb-test-roms/dmg_sound/rom_singles/05-sweep details.gb
+gb-test-roms/dmg_sound/rom_singles/06-overflow on trigger.gb
+gb-test-roms/dmg_sound/rom_singles/07-len sweep period sync.gb
+gb-test-roms/dmg_sound/rom_singles/08-len ctr during power.gb
+gb-test-roms/dmg_sound/rom_singles/11-regs after power.gb
+gb-test-roms/oam_bug/rom_singles/1-lcd_sync.gb
+gb-test-roms/oam_bug/rom_singles/3-non_causes.gb
+gb-test-roms/oam_bug/rom_singles/6-timing_no_bug.gb
+mooneye/acceptance/add_sp_e_timing.gb
+mooneye/acceptance/bits/mem_oam.gb
+mooneye/acceptance/bits/reg_f.gb
+mooneye/acceptance/bits/unused_hwio-GS.gb
+mooneye/acceptance/boot_regs-dmgABC.gb
+mooneye/acceptance/call_cc_timing.gb
+mooneye/acceptance/call_cc_timing2.gb
+mooneye/acceptance/call_timing.gb
+mooneye/acceptance/call_timing2.gb
+mooneye/acceptance/div_timing.gb
+mooneye/acceptance/ei_sequence.gb
+mooneye/acceptance/ei_timing.gb
+mooneye/acceptance/halt_ime0_ei.gb
+mooneye/acceptance/halt_ime1_timing.gb
+mooneye/acceptance/if_ie_registers.gb
+mooneye/acceptance/instr/daa.gb
+mooneye/acceptance/interrupts/ie_push.gb
+mooneye/acceptance/jp_cc_timing.gb
+mooneye/acceptance/jp_timing.gb
+mooneye/acceptance/ld_hl_sp_e_timing.gb
+mooneye/acceptance/oam_dma/basic.gb
+mooneye/acceptance/oam_dma/reg_read.gb
+mooneye/acceptance/oam_dma/sources-GS.gb
+mooneye/acceptance/oam_dma_restart.gb
+mooneye/acceptance/oam_dma_start.gb
+mooneye/acceptance/oam_dma_timing.gb
+mooneye/acceptance/pop_timing.gb
+mooneye/acceptance/ppu/intr_2_mode0_timing.gb
+mooneye/acceptance/ppu/intr_2_mode3_timing.gb
+mooneye/acceptance/ppu/intr_2_oam_ok_timing.gb
+mooneye/acceptance/ppu/stat_irq_blocking.gb
+mooneye/acceptance/ppu/vblank_stat_intr-GS.gb
+mooneye/acceptance/push_timing.gb
+mooneye/acceptance/rapid_di_ei.gb
+mooneye/acceptance/ret_cc_timing.gb
+mooneye/acceptance/ret_timing.gb
+mooneye/acceptance/reti_intr_timing.gb
+mooneye/acceptance/reti_timing.gb
+mooneye/acceptance/rst_timing.gb
+mooneye/acceptance/timer/div_write.gb
+mooneye/acceptance/timer/tim00.gb
+mooneye/acceptance/timer/tim00_div_trigger.gb
+mooneye/acceptance/timer/tim01.gb
+mooneye/acceptance/timer/tim01_div_trigger.gb
+mooneye/acceptance/timer/tim10.gb
+mooneye/acceptance/timer/tim10_div_trigger.gb
+mooneye/acceptance/timer/tim11.gb
+mooneye/acceptance/timer/tim11_div_trigger.gb
+mooneye/acceptance/timer/tima_reload.gb
+mooneye/acceptance/timer/tima_write_reloading.gb
+mooneye/acceptance/timer/tma_write_reloading.gb
+mooneye/emulator-only/mbc1/bits_bank1.gb
+mooneye/emulator-only/mbc1/bits_bank2.gb
+mooneye/emulator-only/mbc1/bits_mode.gb
+mooneye/emulator-only/mbc1/bits_ramg.gb
+mooneye/emulator-only/mbc1/ram_256kb.gb
+mooneye/emulator-only/mbc1/ram_64kb.gb
+mooneye/emulator-only/mbc1/rom_16Mb.gb
+mooneye/emulator-only/mbc1/rom_1Mb.gb
+mooneye/emulator-only/mbc1/rom_2Mb.gb
+mooneye/emulator-only/mbc1/rom_4Mb.gb
+mooneye/emulator-only/mbc1/rom_512kb.gb
+mooneye/emulator-only/mbc1/rom_8Mb.gb
+mooneye/emulator-only/mbc2/bits_ramg.gb
+mooneye/emulator-only/mbc2/bits_romb.gb
+mooneye/emulator-only/mbc2/bits_unused.gb
+mooneye/emulator-only/mbc2/ram.gb
+mooneye/emulator-only/mbc2/rom_1Mb.gb
+mooneye/emulator-only/mbc2/rom_2Mb.gb
+mooneye/emulator-only/mbc2/rom_512kb.gb
+mooneye/emulator-only/mbc5/rom_16Mb.gb
+mooneye/emulator-only/mbc5/rom_1Mb.gb
+mooneye/emulator-only/mbc5/rom_2Mb.gb
+mooneye/emulator-only/mbc5/rom_32Mb.gb
+mooneye/emulator-only/mbc5/rom_4Mb.gb
+mooneye/emulator-only/mbc5/rom_512kb.gb
+mooneye/emulator-only/mbc5/rom_64Mb.gb
+mooneye/emulator-only/mbc5/rom_8Mb.gb

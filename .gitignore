@@ -1,0 +1,13 @@
+build/
+build-*/
+dist/
+.qt/
+test-roms/
+*.sav
+*.ss[0-9]
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+compile_commands.json
+__pycache__/

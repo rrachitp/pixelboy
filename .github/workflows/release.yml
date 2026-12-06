@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+          cache: true
+      - name: Build and test
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          cmake -B build -A x64
+          cmake --build build --config Release --parallel
+          ctest --test-dir build -C Release --output-on-failure -LE accuracy
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/pixelboy | Out-Null
+          Copy-Item build/src/app/Release/pixelboy.exe, build/Release/pixelboy-cli.exe dist/pixelboy
+          windeployqt --release --no-translations --no-opengl-sw --no-system-d3d-compiler dist/pixelboy/pixelboy.exe
+          Copy-Item LICENSE, THIRD_PARTY_NOTICES.md, demo/pixelboy-demo.gb dist/pixelboy
+          Compress-Archive -Path dist/pixelboy/* -DestinationPath "pixelboy-${{ github.ref_name }}-win-x64.zip"
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${{ github.ref_name }}" "pixelboy-${{ github.ref_name }}-win-x64.zip" --draft --generate-notes

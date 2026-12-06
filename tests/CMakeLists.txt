@@ -1,0 +1,35 @@
+find_package(GTest QUIET)
+if(NOT GTest_FOUND)
+  include(FetchContent)
+  set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+  FetchContent_Declare(googletest URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+  FetchContent_MakeAvailable(googletest)
+endif()
+
+add_executable(pixelboy_tests
+  helpers.h apu_test.cpp cartridge_test.cpp cpu_test.cpp debugger_test.cpp disasm_test.cpp ppu_test.cpp
+  state_test.cpp theme_test.cpp timer_test.cpp)
+target_link_libraries(pixelboy_tests PRIVATE pixelboy_core pixelboy_theme GTest::gtest_main)
+target_compile_options(pixelboy_tests PRIVATE ${PIXELBOY_WARNINGS})
+target_compile_definitions(pixelboy_tests PRIVATE PIXELBOY_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data")
+
+include(GoogleTest)
+gtest_discover_tests(pixelboy_tests DISCOVERY_TIMEOUT 60)
+
+if(PIXELBOY_TEST_ROMS)
+  file(STRINGS ${CMAKE_CURRENT_SOURCE_DIR}/accuracy.txt ACCURACY_ROMS REGEX "^[^#].+")
+  foreach(rom IN LISTS ACCURACY_ROMS)
+    string(REGEX REPLACE "[^A-Za-z0-9_]" "_" name "${rom}")
+    add_test(NAME rom_${name} COMMAND pixelboy-cli test "${PIXELBOY_TEST_ROMS}/${rom}" --timeout 120)
+    set_tests_properties(rom_${name} PROPERTIES LABELS accuracy TIMEOUT 300)
+  endforeach()
+endif()
+
+if(TARGET pixelboy_ui)
+  find_package(Qt6 REQUIRED COMPONENTS Test)
+  add_executable(pixelboy_app_tests app_smoke_test.cpp)
+  set_target_properties(pixelboy_app_tests PROPERTIES AUTOMOC ON)
+  target_link_libraries(pixelboy_app_tests PRIVATE pixelboy_ui Qt6::Test)
+  add_test(NAME app_smoke COMMAND pixelboy_app_tests)
+  set_tests_properties(app_smoke PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()
