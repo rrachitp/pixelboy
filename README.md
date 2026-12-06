@@ -155,9 +155,9 @@ pixelboy/
 ## Development
 
 ```bash
-tools/fetch_test_roms.sh test-roms
+bash tools/fetch_test_roms.sh test-roms
 cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPIXELBOY_TEST_ROMS=$PWD/test-roms
-cmake --build build                       # warnings are errors
+cmake --build build                       # warnings are errors (GCC/Clang; MSVC for core, theme and CLI)
 ctest --test-dir build -j 4               # 51 unit/app tests + 94 accuracy ROMs
 ctest --test-dir build -LE accuracy       # without test ROMs
 clang-format --dry-run --Werror $(git ls-files 'src/*.cpp' 'src/*.h' 'tests/*.cpp' 'tests/*.h' | grep -v IconData.h)

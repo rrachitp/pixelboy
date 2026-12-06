@@ -29,7 +29,7 @@ jobs:
       - name: Install dependencies
         run: sudo apt-get update && sudo apt-get install -y ninja-build qt6-base-dev qt6-multimedia-dev qt6-svg-dev libgtest-dev
       - name: Fetch test ROMs
-        run: tools/fetch_test_roms.sh "$RUNNER_TEMP/test-roms"
+        run: bash tools/fetch_test_roms.sh "$RUNNER_TEMP/test-roms"
       - name: Build
         run: |
           cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPIXELBOY_TEST_ROMS="$RUNNER_TEMP/test-roms"

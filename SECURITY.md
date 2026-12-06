@@ -17,7 +17,8 @@ Design choices that matter for security:
 - **Serial output is capped** at 64 KB so a ROM cannot grow memory without bound.
 - **No code execution from data.** The emulator interprets Game Boy code only; there is no dynamic code
   generation, scripting or plugin loading.
-- Compiled with all warnings as errors (`-Wall -Wextra -Wconversion -Wsign-conversion -Werror`, MSVC `/W4 /WX`)
+- Compiled with all warnings as errors (`-Wall -Wextra -Wconversion -Wsign-conversion -Werror`; with MSVC, `/W4 /WX` for
+  the emulator core, theme and CLI, and `/W4` for the Qt app and tests)
   and checked with clang-tidy's bugprone and static-analyser checks in CI.
 
 Please report vulnerabilities privately through GitHub's "Report a vulnerability" on this repository.

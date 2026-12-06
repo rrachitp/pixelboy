@@ -10,7 +10,7 @@ add_executable(pixelboy_tests
   helpers.h apu_test.cpp cartridge_test.cpp cpu_test.cpp debugger_test.cpp disasm_test.cpp ppu_test.cpp
   state_test.cpp theme_test.cpp timer_test.cpp)
 target_link_libraries(pixelboy_tests PRIVATE pixelboy_core pixelboy_theme GTest::gtest_main)
-target_compile_options(pixelboy_tests PRIVATE ${PIXELBOY_WARNINGS})
+target_compile_options(pixelboy_tests PRIVATE ${PIXELBOY_UI_WARNINGS})
 target_compile_definitions(pixelboy_tests PRIVATE PIXELBOY_TEST_DATA="${CMAKE_CURRENT_SOURCE_DIR}/data")
 
 include(GoogleTest)

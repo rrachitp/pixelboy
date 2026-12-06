@@ -12,8 +12,11 @@ set(PIXELBOY_TEST_ROMS "" CACHE PATH "Folder with gb-test-roms and mooneye-test-
 
 if(MSVC)
   set(PIXELBOY_WARNINGS /W4 /WX /permissive- /utf-8)
+  # Qt and GoogleTest templates raise MSVC-only warnings inside their headers; report them without failing the build.
+  set(PIXELBOY_UI_WARNINGS /W4 /permissive- /utf-8)
 else()
   set(PIXELBOY_WARNINGS -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wsign-conversion -Werror)
+  set(PIXELBOY_UI_WARNINGS ${PIXELBOY_WARNINGS})
 endif()
 
 add_library(pixelboy_core STATIC
